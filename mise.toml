@@ -1,0 +1,10 @@
+[tools]
+node = "22"
+pnpm = "9.15.3"
+
+[tasks."postgres:psql"]
+description = "Run psql (interactively) against the Postgres instance; assumes Postgres is already up"
+run = """
+set -eu
+docker exec -it protectjs-nextjs-drizzle-postgres-1 psql "postgresql://cipherstash:password@postgres:5432/cipherstash"
+"""
